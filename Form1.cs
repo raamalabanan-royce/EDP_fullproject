@@ -17,11 +17,21 @@ namespace MalabananEcyorBSIT2A
             InitializeComponent();
         }
 
+        string[,] userCredential =
+        {
+            {"admin", "cashier" },//username
+            {"admin", "password"},//password
+            {"Royce Malabanan", "Ecyor Malabanan" },//fullname
+            {"Admin Deoartment", "Staff Department" }
+        };
+
+
+
         private void frmLogin_Load(object sender, EventArgs e)
         {
 
         }
-        
+
 
 
         private void button1_Click(object sender, EventArgs e)
@@ -37,9 +47,32 @@ namespace MalabananEcyorBSIT2A
                 tbPassword.Focus();
             }
             else
-            {
-                MessageBox.Show("Welcome " + tbUsername.Text);
-            }
+                for (int i = 0; i < userCredential.Length; i++)
+                {
+                    if (userCredential[0, i] == tbUsername.Text)
+                    {
+                        if (userCredential[1, i] == tbPassword.Text)
+                        {
+                            MessageBox.Show("Welcome " + userCredential[2, i] + "from" + userCredential[3, 1]);
+                            frmHome frm = new frmHome();
+                            this.Hide();
+                            frm.Show();
+                            break;
+
+
+                        }
+                    }
+                    else {
+                        MessageBox.Show{ "Invalid username / password"};
+
+                    }
+
+                    }
+                }
+
+        private void tbPassword_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
     }
