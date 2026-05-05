@@ -58,3 +58,4 @@ C:\Users\Jericho\source\repos\Github_Resolve_(repo)\EDP_fullproject\bin\Debug\Sy
 C:\Users\Jericho\source\repos\Github_Resolve_(repo)\EDP_fullproject\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
 C:\Users\Jericho\source\repos\Github_Resolve_(repo)\EDP_fullproject\bin\Debug\System.Threading.Tasks.Extensions.xml
 C:\Users\Jericho\source\repos\Github_Resolve_(repo)\EDP_fullproject\obj\Debug\Malabana.3F7BB148.Up2Date
+C:\Users\Jericho\source\repos\Github_Resolve_(repo)\EDP_fullproject\obj\Debug\MalabananEcyorBSIT2A.frmHome.resources

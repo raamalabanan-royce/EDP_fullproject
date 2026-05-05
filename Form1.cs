@@ -49,6 +49,7 @@ namespace MalabananEcyorBSIT2A
             }
             else
             {
+                // Try database first
                 string query = "SELECT * FROM tbllogincredentials WHERE user_username = @username AND user_password = @password;";
                 DataTable dt = db.ExecuteReturnQuery(query,
                     new MySqlParameter("@username", textBox1.Text),
@@ -63,9 +64,30 @@ namespace MalabananEcyorBSIT2A
                 }
                 else
                 {
-                    MessageBox.Show("Invalid username / password");
-                    tbPassword.Clear();
-                    tbPassword.Focus();
+                    // If database fails, then it will try to hardcoded the credentials
+                    bool isFound = false;
+                    for (int i = 0; i < userCredential.GetLength(1); i++)
+                    {
+                        if (userCredential[0, i] == textBox1.Text &&
+                            userCredential[1, i] == tbPassword.Text)
+                        {
+                            isFound = true;
+                            break;
+                        }
+                    }
+
+                    if (isFound)
+                    {
+                        frmHome frm = new frmHome();
+                        this.Hide();
+                        frm.Show();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Invalid username / password");
+                        tbPassword.Clear();
+                        tbPassword.Focus();
+                    }
                 }
             }
         }
