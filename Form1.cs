@@ -10,6 +10,14 @@ namespace MalabananEcyorBSIT2A
     {
         myDatabase db = new myDatabase();
 
+        string[,] userCredential =
+    {
+        {"admin", "cashier"},   // username
+        {"admin", "password"},  // password
+        {"Royce Malabanan", "Ecyor Malabanan"}, // fullname
+        {"Admin Department", "Staff Department"}
+    };
+
         public frmLogin()
         {
             InitializeComponent();
