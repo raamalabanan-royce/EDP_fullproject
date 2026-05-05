@@ -5,9 +5,14 @@ namespace MalabananEcyorBSIT2A
 {
     public partial class frmHome : Form
     {
-        public frmHome()
+        private frmLogin _loginForm;
+        private bool _isLoggingOut = false;
+
+        public frmHome(string username = "User", frmLogin loginForm = null)
         {
             InitializeComponent();
+            lblUser.Text = "Hi, " + username;
+            _loginForm = loginForm;
         }
 
         private void btnRegister_Click(object sender, EventArgs e) { }
@@ -19,9 +24,17 @@ namespace MalabananEcyorBSIT2A
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            frmLogin frm = new frmLogin();
-            frm.Show();
+            _isLoggingOut = true;
+            this.Close();
+            _loginForm.ResetForm();
+            _loginForm.Show();
+        }
+        private void frmHome_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!_isLoggingOut)
+            {
+                Application.Exit();
+            }
         }
     }
 }

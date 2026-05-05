@@ -1,7 +1,6 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
 using System.Data;
-using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace MalabananEcyorBSIT2A
@@ -11,20 +10,32 @@ namespace MalabananEcyorBSIT2A
         myDatabase db = new myDatabase();
 
         string[,] userCredential =
-    {
-        {"admin", "cashier"},   // username
-        {"admin", "password"},  // password
-        {"Royce Malabanan", "Ecyor Malabanan"}, // fullname
-        {"Admin Department", "Staff Department"}
-    };
+        {
+            {"admin", "cashier"},   // username
+            {"admin", "password"},  // password
+            {"Royce Malabanan", "Ecyor Malabanan"}, // fullname
+            {"Admin Department", "Staff Department"}
+        };
 
         public frmLogin()
         {
+            if (db.TestConnection() == true)
+            {
+                MessageBox.Show("Connected to Database");
+            }
+            else
+            {
+                MessageBox.Show("Database Connection Failed");
+            }
             InitializeComponent();
         }
 
-        private void frmLogin_Load(object sender, EventArgs e)
+        private void frmLogin_Load(object sender, EventArgs e) { }
+
+        public void ResetForm()
         {
+            textBox1.Clear();
+            tbPassword.Clear();
             if (db.TestConnection() == true)
             {
                 MessageBox.Show("Connected to Database");
@@ -49,7 +60,6 @@ namespace MalabananEcyorBSIT2A
             }
             else
             {
-                // Try database first
                 string query = "SELECT * FROM tbllogincredentials WHERE user_username = @username AND user_password = @password;";
                 DataTable dt = db.ExecuteReturnQuery(query,
                     new MySqlParameter("@username", textBox1.Text),
@@ -58,13 +68,12 @@ namespace MalabananEcyorBSIT2A
 
                 if (dt.Rows.Count == 1)
                 {
-                    frmHome frm = new frmHome();
+                    frmHome frm = new frmHome(textBox1.Text, this);
                     this.Hide();
                     frm.Show();
                 }
                 else
                 {
-                    // If database fails, then it will try to hardcoded the credentials
                     bool isFound = false;
                     for (int i = 0; i < userCredential.GetLength(1); i++)
                     {
@@ -78,7 +87,7 @@ namespace MalabananEcyorBSIT2A
 
                     if (isFound)
                     {
-                        frmHome frm = new frmHome();
+                        frmHome frm = new frmHome(textBox1.Text, this);
                         this.Hide();
                         frm.Show();
                     }
@@ -92,9 +101,6 @@ namespace MalabananEcyorBSIT2A
             }
         }
 
-        private void tbPassword_TextChanged(object sender, EventArgs e)
-        {
-
-        }
+        private void tbPassword_TextChanged(object sender, EventArgs e) { }
     }
 }

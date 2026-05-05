@@ -126,6 +126,10 @@
             this.Name = "frmHome";
             this.Text = "frmHome";
             this.ResumeLayout(false);
+            //
+            // windowClosed
+            //
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmHome_FormClosing);
 
         }
 
