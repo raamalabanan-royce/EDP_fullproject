@@ -1,45 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace MalabananEcyorBSIT2A
 {
     public partial class frmLogin : Form
     {
+        myDatabase db = new myDatabase();
+
         public frmLogin()
         {
             InitializeComponent();
         }
 
-        string[,] userCredential =
-        {
-            {"admin", "cashier" },//username
-            {"admin", "password"},//password
-            {"Royce Malabanan", "Ecyor Malabanan" },//fullname
-            {"Admin Deoartment", "Staff Department" }
-        };
-
-
-
         private void frmLogin_Load(object sender, EventArgs e)
         {
-
+            if (db.TestConnection() == true)
+            {
+                MessageBox.Show("Connected to Database");
+            }
+            else
+            {
+                MessageBox.Show("Database Connection Failed");
+            }
         }
-
-
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (tbUsername.Text == "")
+            if (textBox1.Text == "")
             {
                 MessageBox.Show("Please enter username.", "Username Required.");
-                tbUsername.Focus();
+                textBox1.Focus();
             }
             else if (tbPassword.Text == "")
             {
@@ -47,32 +40,31 @@ namespace MalabananEcyorBSIT2A
                 tbPassword.Focus();
             }
             else
-                for (int i = 0; i < userCredential.Length; i++)
+            {
+                string query = "SELECT * FROM tbllogincredentials WHERE user_username = @username AND user_password = @password;";
+                DataTable dt = db.ExecuteReturnQuery(query,
+                    new MySqlParameter("@username", textBox1.Text),
+                    new MySqlParameter("@password", tbPassword.Text)
+                );
+
+                if (dt.Rows.Count == 1)
                 {
-                    if (userCredential[0, i] == tbUsername.Text)
-                    {
-                        if (userCredential[1, i] == tbPassword.Text)
-                        {
-                            MessageBox.Show("Welcome " + userCredential[2, i] + "from" + userCredential[3, 1]);
-                            frmHome frm = new frmHome();
-                            this.Hide();
-                            frm.Show();
-                            break;
-
-
-                        }
-                    }
-                    else {
-                        MessageBox.Show{ "Invalid username / password"};
-
-                    }
-
-                    }
+                    frmHome frm = new frmHome();
+                    this.Hide();
+                    frm.Show();
                 }
+                else
+                {
+                    MessageBox.Show("Invalid username / password");
+                    tbPassword.Clear();
+                    tbPassword.Focus();
+                }
+            }
+        }
 
         private void tbPassword_TextChanged(object sender, EventArgs e)
         {
 
         }
     }
-    }
+}

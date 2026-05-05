@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace MalabananEcyorBSIT2A
@@ -15,6 +8,20 @@ namespace MalabananEcyorBSIT2A
         public frmHome()
         {
             InitializeComponent();
+        }
+
+        private void btnRegister_Click(object sender, EventArgs e) { }
+        private void btnStoreStatus_Click(object sender, EventArgs e) { }
+        private void btnPricebook_Click(object sender, EventArgs e) { }
+        private void btnVendors_Click(object sender, EventArgs e) { }
+        private void btnUsers_Click(object sender, EventArgs e) { }
+        private void btnTimeClock_Click(object sender, EventArgs e) { }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            frmLogin frm = new frmLogin();
+            frm.Show();
         }
     }
 }
